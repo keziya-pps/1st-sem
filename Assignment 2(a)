@@ -1,0 +1,23 @@
+#include <stdio.h>
+
+int main(void) {
+    int n, id, elig;
+    double prev, curr;
+    if (scanf("%d", &n) != 1) return 1;
+
+    while (n--) {
+        if (scanf("%d %lf %lf %d", &id, &prev, &curr, &elig) != 4) return 1;
+        if (curr < 0 || curr < prev) {
+            printf("ID %d: Invalid reading\n", id);
+            continue;
+        }
+        double u = curr - prev, bill;
+        if (u <= 100) bill = u * 3;
+        else if (u <= 200) bill = 300 + (u - 100) * 5;
+        else bill = 800 + (u - 200) * 7;
+
+        if (elig) bill *= 0.90;
+        printf("ID %d: Bill = %.2f\n", id, bill + 50);
+    }
+    return 0;
+}
