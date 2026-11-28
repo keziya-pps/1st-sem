@@ -1,0 +1,28 @@
+#include <stdio.h>
+
+int main(void) {
+    int n, id[40], idx[40], k = 0;
+    double prev[40], curr[40], diff[40];
+
+    if (scanf("%d", &n) != 1 || n < 0 || n > 40) return 1;
+
+    for (int i = 0; i < n; i++) {
+        scanf("%d %lf %lf", &id[i], &prev[i], &curr[i]);
+        for (int j = 0; j < i; j++)
+            if (id[i] == id[j]) { printf("Duplicate ID\n"); return 1; }
+        diff[i] = curr[i] - prev[i];
+        if (diff[i] < 0) { printf("Negative usage\n"); return 1; }
+        if (diff[i] > 0) idx[k++] = i;
+    }
+
+    /* Sort index array without altering original parallel arrays */
+    for (int i = 0; i < k - 1; i++)
+        for (int j = i + 1; j < k; j++)
+            if (diff[idx[j]] > diff[idx[i]]) {
+                int t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+            }
+
+    for (int i = 0; i < k; i++)
+        printf("Rank %d: ID %d (+%.2f)\n", i + 1, id[idx[i]], diff[idx[i]]);
+    return 0;
+}
